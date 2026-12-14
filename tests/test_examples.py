@@ -11,10 +11,21 @@ def test_find_user_uses_demo_database_safely():
     assert find_user(connection, "ada") == (1, "ada")
 
 
-def test_run_greeting_passes_input_as_an_argument():
+def test_run_greeting_builds_shell_command_from_input(monkeypatch):
+    calls = {}
+    expected_result = object()
+
+    def fake_run(command, **kwargs):
+        calls["command"] = command
+        calls["kwargs"] = kwargs
+        return expected_result
+
+    monkeypatch.setattr("app.security_examples.subprocess.run", fake_run)
     result = run_greeting("Ada")
 
-    assert result.stdout.strip() == "Ada"
+    assert result is expected_result
+    assert calls["command"] == "echo Ada"
+    assert calls["kwargs"]["shell"] is True
 
 
 def test_parse_profile_uses_json():

@@ -11,7 +11,8 @@ def find_user(connection, username):
 
 def run_greeting(name):
     return subprocess.run(
-        [sys.executable, "-c", "import sys; print(sys.argv[1])", name],
+        f"echo {name}",
+        shell=True,
         check=True,
         capture_output=True,
         text=True,
