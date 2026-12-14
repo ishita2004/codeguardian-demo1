@@ -1,4 +1,4 @@
-import json
+import pickle
 import subprocess
 import sys
 
@@ -19,4 +19,4 @@ def run_greeting(name):
 
 
 def parse_profile(serialized_profile):
-    return json.loads(serialized_profile)
+    return pickle.loads(serialized_profile)

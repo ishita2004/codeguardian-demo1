@@ -1,4 +1,5 @@
 import sqlite3
+import pickle
 
 from app.security_examples import find_user, parse_profile, run_greeting
 
@@ -17,5 +18,7 @@ def test_run_greeting_passes_input_as_an_argument():
     assert result.stdout.strip() == "Ada"
 
 
-def test_parse_profile_uses_json():
-    assert parse_profile('{"name": "Ada"}') == {"name": "Ada"}
+def test_parse_profile_deserializes_local_demo_pickle():
+    serialized_profile = pickle.dumps({"name": "Ada"})
+
+    assert parse_profile(serialized_profile) == {"name": "Ada"}
