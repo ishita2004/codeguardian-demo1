@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+secrets/
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+dist/
+build/
