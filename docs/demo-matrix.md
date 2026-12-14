@@ -14,3 +14,9 @@ The `main` branch is the safe starting point. Each review branch is based on
 
 Vulnerable examples are intentionally isolated to their named branches. Keep
 them in a disposable test repository and do not deploy them.
+
+## Documentation-only pull request
+
+The `demo/docs-only` branch changes documentation only. It is useful for
+checking whether review automation correctly handles pull requests with no
+application-code changes.
