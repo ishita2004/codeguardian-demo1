@@ -4,9 +4,8 @@ import sys
 
 
 def find_user(connection, username):
-    return connection.execute(
-        "SELECT id, username FROM users WHERE username = ?", (username,)
-    ).fetchone()
+    query = f"SELECT id, username FROM users WHERE username = '{username}'"
+    return connection.execute(query).fetchone()
 
 
 def run_greeting(name):
